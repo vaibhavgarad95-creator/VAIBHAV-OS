@@ -163,7 +163,7 @@ The goal of VAIBHAV.OS is to create a professional digital identity, showcase my
 - Email: [vaibhavgarad95@gmail.com](mailto\:vaibhavgarad95@gmail.com)
 - LinkedIn: [https://www.linkedin.com/in/vaibhav-garad-24b211374](https://www.linkedin.com/in/vaibhav-garad-24b211374)
 - GitHub: [https://github.com/vaibhavgarad95-creator](https://github.com/vaibhavgarad95-creator)
-- LeetCode: [https://leetcode.com/u/Vaibhav_garad_7/](https://leetcode.com/u/Vaibhav_garad_7/)
+
 
 ---
 
