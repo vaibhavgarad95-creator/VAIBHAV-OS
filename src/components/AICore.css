@@ -1,0 +1,213 @@
+/* =========================================
+   VAIBHAV.OS — AI NEURAL PROCESSOR
+========================================= */
+
+.ai-core-scene {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 530px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* Ambient energy behind the 3D processor */
+
+.ai-core-scene::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 65%;
+    height: 75%;
+    top: 10%;
+    left: 17.5%;
+    border-radius: 50%;
+    background: radial-gradient( circle, rgba(112, 62, 255, 0.19) 0%, rgba(44, 110, 255, 0.08) 42%, transparent 72%);
+    filter: blur(65px);
+    pointer-events: none;
+}
+
+.ai-core-scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 12%;
+    border-radius: 50%;
+    border: 1px solid rgba(155, 125, 255, 0.055);
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.ai-core-scene:active {
+    cursor: grabbing;
+}
+
+
+/* Three.js canvas */
+
+.ai-core-scene canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    outline: none;
+}
+
+
+/* =========================================
+   AI STATUS LABEL
+========================================= */
+
+.ai-core-label {
+    position: absolute;
+    z-index: 5;
+    bottom: 22px;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 12px 21px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 50px;
+    background: linear-gradient( 110deg, rgba(20, 14, 39, 0.88), rgba(10, 19, 36, 0.86));
+    color: #d3c4ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.12), inset 0 0 15px rgba(139, 92, 246, 0.05);
+    pointer-events: none;
+}
+
+.ai-core-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #48e8ff;
+    box-shadow: 0 0 8px #48e8ff, 0 0 18px rgba(72, 232, 255, 0.65);
+    animation: aiCorePulse 2s ease-in-out infinite;
+}
+
+.ai-core-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(72, 232, 255, 0.5);
+    border-radius: 50%;
+    animation: aiCoreRipple 2s ease-out infinite;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes aiCorePulse {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #48e8ff, 0 0 18px rgba(72, 232, 255, 0.65);
+    }
+    50% {
+        opacity: 0.65;
+        box-shadow: 0 0 13px #48e8ff, 0 0 28px rgba(72, 232, 255, 0.8);
+    }
+}
+
+@keyframes aiCoreRipple {
+    0% {
+        transform: scale(0.65);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   LARGE SCREENS
+========================================= */
+
+@media (min-width: 1500px) {
+    .ai-core-scene {
+        height: 570px;
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+    .ai-core-scene {
+        height: 460px;
+    }
+}
+
+@media (max-width: 850px) {
+    .ai-core-scene {
+        height: 420px;
+    }
+    .ai-core-label {
+        bottom: 17px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .ai-core-scene {
+        height: 370px;
+    }
+    .ai-core-scene::before {
+        width: 85%;
+        left: 7.5%;
+        filter: blur(45px);
+    }
+    .ai-core-label {
+        bottom: 13px;
+        padding: 10px 15px;
+        font-size: 9px;
+        letter-spacing: 1.4px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ai-core-scene {
+        height: 320px;
+    }
+    .ai-core-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-core-dot,
+    .ai-core-dot::after {
+        animation: none;
+    }
+}
